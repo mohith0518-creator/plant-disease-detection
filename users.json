@@ -1,0 +1,14 @@
+{
+    "mohith@123": {
+        "name": "mohith",
+        "password": "123456"
+    },
+    "admin@gmail.com": {
+        "name": "admin",
+        "password": "admin"
+    },
+    "vishal@gmail.com": {
+        "name": "A",
+        "password": "12345"
+    }
+}

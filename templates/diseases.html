@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Disease Guide | PlantSense AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { margin: 0; background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; background-attachment: fixed; color: white; min-height: 100vh; font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }
+        .sidebar { width: 260px; height: 100vh; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); position: fixed; border-right: 1px solid rgba(255,255,255,0.1); padding: 30px 20px; z-index: 1000; }
+        .nav-link { color: #94a3b8; padding: 12px; border-radius: 10px; margin-bottom: 8px; text-decoration: none; display: block; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { background: #10b981; color: white; }
+        .main-content { margin-left: 260px; padding: 40px; width: calc(100% - 260px); }
+        .glass-card { background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(12px); border-radius: 24px; border: 1px solid rgba(255,255,255,0.1); padding: 30px; height: 100%; }
+        .disease-title { color: #10b981; font-weight: bold; border-bottom: 1px solid rgba(16, 185, 129, 0.3); padding-bottom: 10px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3 class="text-success fw-bold mb-5">PlantSense AI</h3>
+        <nav>
+            <a href="/" class="nav-link">🏠 Dashboard</a>
+            <a href="/guide" class="nav-link">🌱 Planting Guide</a>
+            <a href="/history" class="nav-link">📜 Scan History</a>
+            <a href="/analytics" class="nav-link">📊 Analytics</a>
+            <a href="/chat" class="nav-link">💬 Plant Doctor AI</a>
+            <a href="/diseases" class="nav-link active">🌡️ Disease Guide</a>
+            <a href="/settings" class="nav-link">⚙️ Settings</a>
+            {% if session['user'] == 'admin@gmail.com' %}
+            <a href="/admin" class="nav-link text-warning border border-warning">🛡️ Admin Panel</a>
+            {% endif %}
+            <a href="/logout" class="nav-link mt-5 text-danger border border-danger">Logout</a>
+        </nav>
+    </div>
+    <div class="main-content">
+        <header class="mb-5">
+            <h1 class="fw-bold">Plant Disease Encyclopedia</h1>
+            <p class="text-light opacity-75">Learn about common plant diseases, their causes, and how to treat them effectively.</p>
+        </header>
+        <div class="row g-4">
+            {% for name, info in diseases.items() %}
+            {% if name != "Default" %}
+            <div class="col-md-6 col-lg-4">
+                <div class="glass-card">
+                    <h4 class="disease-title">
+                        {% if name == "Healthy" %}🌿 Healthy Plants{% else %}🍄 {{ name }}{% endif %}
+                    </h4>
+                    <div class="mb-3">
+                        <h6 class="text-success fw-bold small">CAUSE:</h6>
+                        <p class="small text-light opacity-75">{{ info.cause }}</p>
+                    </div>
+                    <div>
+                        <h6 class="text-success fw-bold small">TREATMENT:</h6>
+                        <p class="small text-light opacity-75">{{ info.cure }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

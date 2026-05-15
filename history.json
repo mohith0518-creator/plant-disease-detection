@@ -1,0 +1,200 @@
+[
+    {
+        "date": "2026-05-11 22:59",
+        "user": "mohith@123",
+        "plant": "healthy",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-11 23:35",
+        "user": "mohith@123",
+        "plant": "healthy",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-11 23:35",
+        "user": "mohith@123",
+        "plant": "healthy",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-11 23:46",
+        "user": "mohith@123",
+        "plant": "healthy",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-11 23:49",
+        "user": "mohith@123",
+        "plant": "healthy",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-12 00:05",
+        "user": "mohith@123",
+        "plant": "Unknown Disease (Class 19)",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 00:06",
+        "user": "mohith@123",
+        "plant": "Unknown Disease (Class 6)",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 00:24",
+        "user": "mohith@123",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 00:38",
+        "user": "mohith@123",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 00:47",
+        "user": "mohith@123",
+        "plant": "Pepper,",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-12 00:52",
+        "user": "admin@gmail.com",
+        "plant": "Pepper,",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-12 00:53",
+        "user": "admin@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 00:58",
+        "user": "admin@gmail.com",
+        "plant": "Pepper,",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-12 00:59",
+        "user": "admin@gmail.com",
+        "plant": "Cherry",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-12 01:03",
+        "user": "admin@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 01:06",
+        "user": "admin@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 01:06",
+        "user": "admin@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 01:06",
+        "user": "admin@gmail.com",
+        "plant": "Pepper,",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-12 01:17",
+        "user": "admin@gmail.com",
+        "plant": "Pepper,",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-12 01:22",
+        "user": "admin@gmail.com",
+        "plant": "Pepper,",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-12 01:52",
+        "user": "admin@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 01:53",
+        "user": "admin@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 12:35",
+        "user": "admin@gmail.com",
+        "plant": "Cherry",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-12 12:55",
+        "user": "admin@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 12:58",
+        "user": "admin@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 13:15",
+        "user": "vishal@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 13:28",
+        "user": "vishal@gmail.com",
+        "plant": "Cherry",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-12 13:40",
+        "user": "vishal@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 13:56",
+        "user": "vishal@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 14:48",
+        "user": "admin@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    },
+    {
+        "date": "2026-05-12 14:57",
+        "user": "vishal@gmail.com",
+        "plant": "Pepper,",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-13 12:17",
+        "user": "admin@gmail.com",
+        "plant": "Pepper,",
+        "status": "Healthy"
+    },
+    {
+        "date": "2026-05-14 12:07",
+        "user": "mohith@gmail.com",
+        "plant": "Apple",
+        "status": "Diseased"
+    }
+]

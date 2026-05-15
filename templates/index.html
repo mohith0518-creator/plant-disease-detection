@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | PlantSense AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* 1. UNIVERSAL CSS: ANIMATED BREEZE BACKGROUND */
+        body {
+            margin: 0;
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 2. UNIVERSAL CSS: FIXED SIDEBAR */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            padding: 30px 20px;
+            z-index: 1000;
+        }
+
+        .nav-link { 
+            color: #94a3b8; 
+            padding: 12px; 
+            border-radius: 10px; 
+            margin-bottom: 8px; 
+            text-decoration: none; 
+            display: block; 
+            transition: 0.3s;
+        }
+        .nav-link:hover, .nav-link.active { 
+            background: #10b981; 
+            color: white; 
+        }
+
+        /* 3. TOP RIGHT PROFILE CORNER */
+        .profile-corner {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        /* 4. MAIN CONTENT LAYOUT */
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+            width: calc(100% - 260px);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+        }
+        
+        .upload-area {
+            border: 2px dashed rgba(16, 185, 129, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            background: rgba(0,0,0,0.2);
+        }
+
+        hr { border-color: rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+
+    <div class="profile-corner">
+        <span class="me-3 small fw-bold">Hi, {{ name }}</span>
+        <a href="/settings" style="text-decoration: none; font-size: 20px;">👤</a>
+    </div>
+
+    <div class="sidebar">
+        <h3 class="text-success fw-bold mb-5">PlantSense AI</h3>
+        <nav>
+            <a href="/" class="nav-link active">🏠 Dashboard</a>
+            <a href="/guide" class="nav-link">🌱 Planting Guide</a>
+            <a href="/history" class="nav-link">📜 Scan History</a>
+            <a href="/analytics" class="nav-link">📊 Analytics</a>
+            <a href="/chat" class="nav-link">💬 Plant Doctor AI</a>
+            <a href="/diseases" class="nav-link">🌡️ Disease Guide</a>
+            <a href="/settings" class="nav-link">⚙️ Settings</a>
+            {% if session['user'] == 'admin@gmail.com' %}
+            <a href="/admin" class="nav-link text-warning border border-warning">🛡️ Admin Panel</a>
+            {% endif %}
+            <a href="/logout" class="nav-link mt-5 text-danger border border-danger">Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header class="mb-5">
+            <h1 class="fw-bold">Plant Health Diagnostic</h1>
+            <p class="text-light opacity-75">Upload a leaf photo to identify diseases and get detailed treatment plans.</p>
+        </header>
+
+        <!-- WEATHER WIDGET ROW -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="glass-card py-3 px-4 d-flex flex-wrap align-items-center justify-content-between" style="border-left: 5px solid #10b981;">
+                    <div class="mb-2 mb-md-0">
+                        <span class="text-success small fw-bold text-uppercase">Local Gardening Context</span>
+                        <h5 class="mb-0" id="weather-status">Detecting local climate...</h5>
+                    </div>
+                    <div class="text-center px-lg-5 mb-2 mb-md-0 d-none d-lg-block" id="calendar-box">
+                        <span class="text-light opacity-75 small d-block mb-1">PLANTING CALENDAR</span>
+                        <div id="planting-list" class="d-flex gap-2 justify-content-center">
+                            <span class="badge bg-secondary opacity-50">Awaiting location...</span>
+                        </div>
+                    </div>
+                    <div class="text-md-end">
+                        <h2 class="fw-bold mb-0" id="weather-temp">--°C</h2>
+                        <p class="small text-light mb-0" id="weather-suggestion">Loading plant suggestions...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="glass-card h-100">
+                    <h4 class="mb-4">New Analysis</h4>
+                    <form id="uploadForm" action="/predict" method="post" enctype="multipart/form-data">
+                        <div class="upload-area mb-4">
+                            <input type="file" name="file" class="form-control bg-dark text-white border-0" required>
+                            <p class="small text-light opacity-50 mt-2">Accepted formats: JPG, PNG, JPEG</p>
+                        </div>
+                        <button type="submit" id="submitBtn" class="btn btn-success btn-lg w-100 shadow fw-bold">ANALYZE HEALTH</button>
+                        <button id="loadingBtn" class="btn btn-success btn-lg w-100 shadow fw-bold d-none" disabled>
+                            <span class="spinner-border spinner-border-sm me-2"></span> ANALYZING...
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="glass-card h-100 text-center">
+                    {% if prediction_made %}
+                        <h4 class="mb-4 text-start">Analysis Result</h4>
+                        <img src="{{ uploaded_image }}" class="img-fluid rounded shadow-lg mb-3" style="max-height: 250px; border: 4px solid rgba(255,255,255,0.1);">
+                        
+                        <h2 class="{% if 'healthy' in plant.lower() %}text-success{% else %}text-danger{% endif %} fw-bold text-break">
+                            {{ plant }}
+                        </h2>
+                        
+                        <div class="text-start mt-4 p-4" style="background: rgba(0,0,0,0.4); border-radius: 15px;">
+                            <div class="mb-3">
+                                <h6 class="text-success fw-bold">PROBABLE CAUSE:</h6>
+                                <p class="small text-light" style="line-height: 1.6;">{{ cause }}</p>
+                            </div>
+                            <hr>
+                            <div>
+                                <h6 class="text-success fw-bold">RECOMMENDED ACTION:</h6>
+                                <p class="small text-light" style="line-height: 1.6;">{{ cure }}</p>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="py-5">
+                            <div class="display-1 text-secondary opacity-25">🌱</div>
+                            <p class="text-light opacity-50 mt-3">No analysis performed yet. Please upload an image to begin.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-lg-8 mb-4">
+                <div class="glass-card h-100">
+                    <h4 class="mb-4">Recent Scans</h4>
+                    {% if recent_scans %}
+                    <ul class="list-group list-group-flush bg-transparent">
+                        {% for scan in recent_scans %}
+                        <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between align-items-center">
+                            <div class="pe-3">
+                                <span class="fw-bold text-light text-break">{{ scan.plant }}</span> - <span class="small text-light opacity-75">{{ scan.date }}</span>
+                            </div>
+                            <span class="badge {% if scan.status == 'Healthy' %}bg-success{% else %}bg-danger{% endif %}">
+                                {{ scan.status }}
+                            </span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="text-light opacity-50">No recent scans found. Start by analyzing a plant!</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-4">
+                <div class="glass-card h-100">
+                    <h4 class="mb-4">Quick Tips</h4>
+                    <p class="small text-light opacity-75 mb-3">Tips for: <span class="badge bg-success opacity-75">{{ interest }}</span></p>
+                    <div class="list-group list-group-flush bg-transparent">
+                        {% for tip in tips %}
+                        <div class="list-group-item bg-transparent text-white border-secondary px-0 py-3">
+                            <div class="d-flex align-items-start">
+                                <span class="me-2">💡</span>
+                                <span class="small" style="line-height: 1.5;">{{ tip }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('uploadForm').onsubmit = function() {
+            document.getElementById('submitBtn').classList.add('d-none');
+            document.getElementById('loadingBtn').classList.remove('d-none');
+        };
+
+        // Geolocation & Weather Fetching
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(position => {
+                fetch('/get_weather', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        lat: position.coords.latitude,
+                        lon: position.coords.longitude
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('weather-temp').innerText = data.temp + '°C';
+                    document.getElementById('weather-status').innerText = 'Conditions: ' + data.condition;
+                    document.getElementById('weather-suggestion').innerText = data.suggestion;
+                    
+                    // Update Planting Calendar UI
+                    const list = document.getElementById('planting-list');
+                    list.innerHTML = '';
+                    data.calendar.forEach(plant => {
+                        list.innerHTML += `<span class="badge bg-success">${plant}</span>`;
+                    });
+                });
+            }, () => {
+                document.getElementById('weather-status').innerText = "Location access required for weather features.";
+                document.getElementById('weather-suggestion').innerText = "Please enable GPS.";
+            });
+        }
+    </script>
+</body>
+</html>

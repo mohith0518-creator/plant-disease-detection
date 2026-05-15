@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Planting Guide | PlantSense AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            margin: 0; 
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1470058869958-2a77ade41c02?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white; 
+            min-height: 100vh; 
+            font-family: 'Segoe UI', sans-serif; 
+            overflow-x: hidden; 
+        }
+        .sidebar { width: 260px; height: 100vh; position: fixed; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border-right: 1px solid rgba(255,255,255,0.1); padding: 30px 20px; z-index: 1000; }
+        .nav-link { color: #94a3b8; padding: 12px; border-radius: 10px; margin-bottom: 8px; text-decoration: none; display: block; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { background: #10b981; color: white; }
+        .main-content { margin-left: 260px; padding: 40px; width: calc(100% - 260px); }
+        .glass-card { background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(12px); border-radius: 24px; border: 1px solid rgba(255,255,255,0.1); padding: 30px; max-width: 800px; margin: auto; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3 class="text-success fw-bold mb-5">PlantSense AI</h3>
+        <nav>
+            <a href="/" class="nav-link">🏠 Dashboard</a>
+            <a href="/guide" class="nav-link active">🌱 Planting Guide</a>
+            <a href="/history" class="nav-link">📜 Scan History</a>
+            <a href="/analytics" class="nav-link">📊 Analytics</a>
+            <a href="/chat" class="nav-link">💬 Plant Doctor AI</a>
+            <a href="/diseases" class="nav-link">🌡️ Disease Guide</a>
+            <a href="/settings" class="nav-link">⚙️ Settings</a>
+            <a href="/logout" class="nav-link mt-5 text-danger border border-danger">Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <h1 class="fw-bold mb-5">Smart Planting Assistant</h1>
+        <div class="glass-card" id="seed-assistant">
+            <div id="assistant-content" class="p-4" style="background: rgba(0,0,0,0.3); border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);">
+                <div id="stage-info" class="mb-4">
+                    <h5 class="text-success fw-bold" id="stage-title">Step 1: Get Your Seeds</h5>
+                    <p class="text-light opacity-75" id="stage-description">...</p>
+                    <a href="https://www.amazon.com/s?k=seeds+for+planting+vegetables+and+fruits" target="_blank" class="btn btn-outline-warning btn-sm mb-3" id="amazon-link">🛒 Buy Seeds on Amazon</a>
+                </div>
+                
+                <div id="guidance-box" class="mb-4 p-3 rounded" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);">
+                    <h6 class="text-success fw-bold mb-2">Expert Guidance:</h6>
+                    <p id="guidance-text" class="small text-light mb-0" style="line-height: 1.6;">...</p>
+                </div>
+                
+                <!-- PHOTO JOURNAL SECTION -->
+                <div class="mb-4 p-3 rounded" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <h6 class="text-success fw-bold mb-3">📷 Growth Journal</h6>
+                    <div id="journal-gallery" class="d-flex gap-2 overflow-auto mb-3 pb-2">
+                        {% for s_idx, img in journal.items() %}
+                            <div class="text-center">
+                                <img src="/static/uploads/journal/{{ img }}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 10px; border: 2px solid #10b981;">
+                                <span class="d-block small opacity-50">Stage {{ s_idx }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <form action="/upload_journal" method="POST" enctype="multipart/form-data" id="journal-form">
+                        <label class="small text-light opacity-75 mb-2">Upload a photo for the current stage:</label>
+                        <div class="input-group input-group-sm">
+                            <input type="file" name="file" class="form-control bg-dark text-white border-secondary" required>
+                            <input type="hidden" name="stage" id="current-stage-input" value="{{ stage }}">
+                            <button class="btn btn-success" type="submit">UPLOAD</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2" id="action-buttons">
+                    <button class="btn btn-success fw-bold" onclick="seedAssistant.nextStage()">I'VE PLANTED MY SEED</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const seedAssistant = {
+            currentStage: {{ stage }},
+            stages: [
+                { title: "Step 1: Get Your Seeds", desc: "Start your journey by selecting high-quality seeds. We recommend starting with easy-to-grow vegetables or fruits like Tomatoes or Basil.", guidance: "Browse the Amazon link to find your favorite plants. Once you have them, click the button below to start planting!", btnText: "I'VE PLANTED MY SEED", link: true },
+                { title: "Step 2: Day 1 - Planting Guide", desc: "Place your seed in a pot with good drainage. Dig a small hole about twice as deep as the seed's size.", guidance: "Cover it gently with soil and give it a small amount of water. Keep the soil damp like a wrung-out sponge.", btnText: "I'VE WATERED IT", link: false },
+                { title: "Step 3: Days 2-5 - Germination", desc: "Your seed is waking up underground. It needs warmth and consistent moisture now.", guidance: "Place the pot in a sunny spot. Check the soil daily. If it feels dry to the touch, add a little water.", btnText: "I SEE A SPROUT!", link: false },
+                { title: "Step 4: Day 7+ - Early Growth", desc: "Congratulations! Your plant is born. It needs plenty of sunlight (6-8 hours) to grow strong.", guidance: "Be careful not to overwater now. Monitor the leaves for any spots using our Dashboard!", btnText: "IT'S GROWING BIG", link: false },
+                { title: "Final Step: Maintenance", desc: "Your plant is now established. Keep monitoring its health using PlantSense AI analytics.", guidance: "Depending on what you planted, you might need to add organic fertilizer soon. Happy Gardening!", btnText: "START OVER", link: false }
+            ],
+            init() {
+                this.updateUI();
+            },
+            nextStage() {
+                this.currentStage = (this.currentStage + 1) % this.stages.length;
+                
+                // Sync to Server
+                fetch('/update_progress', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ stage: this.currentStage })
+                }).then(() => {
+                    location.reload(); // Reload to refresh journal gallery and stage info
+                });
+            },
+            updateUI() {
+                const stage = this.stages[this.currentStage];
+                document.getElementById('stage-title').innerText = stage.title;
+                document.getElementById('stage-description').innerText = stage.desc;
+                document.getElementById('guidance-text').innerText = stage.guidance;
+                document.getElementById('amazon-link').style.display = stage.link ? 'inline-block' : 'none';
+                document.getElementById('current-stage-input').value = this.currentStage;
+                const btnContainer = document.getElementById('action-buttons');
+                btnContainer.innerHTML = `<button class="btn btn-success fw-bold" onclick="seedAssistant.nextStage()">${stage.btnText}</button>`;
+                if (this.currentStage > 0) {
+                    btnContainer.innerHTML += `<button class="btn btn-outline-light btn-sm ms-2" onclick="seedAssistant.reset()">RESET PROGRESS</button>`;
+                }
+            },
+            reset() {
+                if(confirm("Are you sure you want to reset your planting journey?")) {
+                    fetch('/update_progress', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ stage: 0 })
+                    }).then(() => {
+                        location.reload();
+                    });
+                }
+            }
+        };
+        seedAssistant.init();
+    </script>
+</body>
+</html>
